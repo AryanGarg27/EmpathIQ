@@ -1,0 +1,182 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="EmpathIQ research brief: an experimental Qwen3.6 LoRA adaptation exploring emotional intelligence, general-purpose capabilities, reported results and future improvements.">
+<meta name="theme-color" content="#0a1930">
+<title>EmpathIQ | Research & Findings</title>
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<a class="skip" href="#main">Skip to research</a>
+<header class="topbar">
+  <div class="nav-shell">
+    <a class="brand" href="#overview" aria-label="EmpathIQ research home"><span class="brand-mark" aria-hidden="true"><span></span><span></span><span></span></span><span>EmpathIQ<small>Research</small></span></a>
+    <nav aria-label="Research sections">
+      <a href="#findings">Findings</a><a href="#method">Method</a><a href="#results">Results</a><a href="#roadmap">Roadmap</a><a href="#references">References</a>
+    </nav>
+    <a class="nav-cta" href="https://github.com/AryanGarg27/EmpathIQ" target="_blank" rel="noopener">GitHub</a>
+  </div>
+</header>
+<main id="main">
+<section class="hero" id="overview">
+  <div class="hero-background"></div>
+  <div class="wrap hero-inner">
+    <div class="hero-copy">
+      <p class="eyebrow"><span class="indicator"></span> HACKCULTURE · ADAPTION</p>
+      <h1>Can AI learn empathy<br class="wide-only"> without losing its <span class="highlight">general intelligence?</span></h1>
+      <p class="lead">EmpathIQ investigates emotionally aware communication and general-purpose usefulness through parameter-efficient adaptation of an open-weight language model.</p>
+      <div class="byline"><span class="initials">AG</span><div><strong>Aryan Garg</strong><span>Research brief · 19 December 2026</span></div></div>
+      <div class="buttons"><a class="btn primary" href="#results">Explore results</a><a class="btn secondary" href="https://github.com/AryanGarg27/EmpathIQ/blob/main/RESEARCH_REPORT.md" target="_blank" rel="noopener">Full research report</a></div>
+    </div>
+    <aside class="hero-panel" aria-label="Preliminary preference evaluation">
+      <div class="panel-top"><span class="panel-label">Observed result</span><span class="mini-status">Preliminary</span></div>
+      <h2>Preference comparison</h2>
+      <p>AutoScientist · on the reported dataset</p>
+      <div class="hero-chart">
+        <div class="chart-label"><span>Base model</span><strong>64%</strong></div>
+        <div class="track"><div class="bar base" style="width:64%"></div></div>
+        <div class="chart-label"><span>EmpathIQ adapter</span><strong>36%</strong></div>
+        <div class="track"><div class="bar adapted" style="width:36%"></div></div>
+      </div>
+      <div class="hero-delta"><strong>−28 pp</strong><span>Adapted minus base preference win rate</span></div>
+      <p class="panel-foot">The adaptation underperformed in this comparison. This motivates further controlled evaluation rather than a claim of improvement.</p>
+    </aside>
+  </div>
+</section>
+<div class="stat-wrap wrap" aria-label="Training summary">
+  <div class="stat"><span>Augmented training data</span><strong>29,234</strong><small>English examples</small></div>
+  <div class="stat"><span>Foundation model</span><strong>35B-A3B</strong><small>Qwen3.6</small></div>
+  <div class="stat"><span>Adaptation</span><strong>LoRA + SFT</strong><small>Rank 64 · alpha 128</small></div>
+  <div class="stat"><span>Instruction tuning</span><strong>5 epochs</strong><small>Cosine learning rate</small></div>
+</div>
+<div class="wrap document">
+  <section class="section" id="findings">
+    <div class="section-heading"><div><p class="section-kicker">Research context</p><h2>Understanding emotion is not enough.</h2></div><p>We reviewed work on emotional intelligence, supportive dialogue, general-capability retention, and truthful assistance.</p></div>
+    <div class="context-box">
+      <div><h3>The problem</h3><p>AI outputs can be technically useful yet insensitive to a person's situation. Conversely, warmth without accuracy, appropriate boundaries or practical next steps can be misleading.</p></div>
+      <div><h3>The research question</h3><p>Can targeted adaptation improve emotionally appropriate responses while preserving broad reasoning, factual accuracy and usefulness? This is the aim, not a result we have established.</p></div>
+    </div>
+    <div class="findings-list">
+      <article class="finding"><div class="finding-heading"><span class="topic">Emotional understanding</span><h3>Go beyond sentiment recognition</h3><a class="source-label" href="https://aclanthology.org/2024.acl-long.326/" target="_blank" rel="noopener">EmoBench · ACL 2024</a></div><div><p>EmoBench differentiates understanding emotional contexts from choosing suitable responses; the study reports substantial difficulty for evaluated LLMs relative to humans.</p><div class="implication"><b>Implication for EmpathIQ:</b> Measure contextual understanding and response appropriateness independently.</div></div></article>
+      <article class="finding"><div class="finding-heading"><span class="topic">Dataset design</span><h3>Empathy requires meaningful examples</h3><a class="source-label" href="https://aclanthology.org/P19-1534/" target="_blank" rel="noopener">EmpatheticDialogues · ACL 2019</a> <a class="source-label" href="https://aclanthology.org/2021.acl-long.269/" target="_blank" rel="noopener">ESConv · ACL 2021</a></div><div><p>Targeted emotional conversations improved perceived empathy in the EmpatheticDialogues study. ESConv emphasizes the strategies and quality controls needed to support users effectively.</p><div class="implication"><b>Implication:</b> Include varied contexts and grounded next steps, not just a reassuring response style.</div></div></article>
+      <article class="finding"><div class="finding-heading"><span class="topic">Capability retention</span><h3>Specialization can have a cost</h3><a class="source-label" href="https://arxiv.org/abs/2308.08747" target="_blank" rel="noopener">Continual fine-tuning · 2023</a></div><div><p>Research in smaller LLMs found forgetting during sequential instruction tuning. This is a concern to test, not an explanation already established for our adapter.</p><div class="implication"><b>Implication:</b> Compare general reasoning and emotional tasks under the same evaluation conditions.</div></div></article>
+      <article class="finding"><div class="finding-heading"><span class="topic">Grounded communication</span><h3>Empathy is not blind agreement</h3><a class="source-label" href="https://arxiv.org/abs/2310.13548" target="_blank" rel="noopener">Sycophancy research · 2023</a></div><div><p>Preference judgments can sometimes favor answers that align with a user's existing beliefs over truthful ones.</p><div class="implication"><b>Implication:</b> Validate emotions respectfully while correcting false premises and stating uncertainty.</div></div></article>
+      <article class="finding"><div class="finding-heading"><span class="topic">Responsibility</span><h3>Human judgment remains essential</h3><a class="source-label" href="https://www.bethel.edu/blog/ai-requires-emotional-intelligence/" target="_blank" rel="noopener">Bethel University · 2025</a> <a class="source-label" href="https://www.who.int/publications/i/item/9789240084759" target="_blank" rel="noopener">WHO guidance · 2025</a></div><div><p>Bethel's practitioner perspective emphasizes empathy, oversight and trust in AI-enabled workplaces. WHO guidance makes safeguards important when applying generative AI to health.</p><div class="implication"><b>Implication:</b> Assist users without replacing qualified human judgment, particularly in high-stakes contexts.</div></div></article>
+    </div>
+    <p class="source-note">The supplementary literature review was compiled for this submission. It does not establish that the cited datasets were used for model training or their benchmarks evaluated on EmpathIQ.</p>
+  </section>
+
+  <section class="section" id="method">
+    <div class="section-heading"><div><p class="section-kicker">Experimental approach</p><h2>From data to trained adapter.</h2></div><p>Adaption Adaptive Data and AutoScientist were used to augment examples and perform supervised instruction tuning.</p></div>
+    <div class="pipeline" aria-label="Training process">
+      <article><span>Input</span><h3>Guidance pairs</h3><p>Empathetic prompt and completion examples.</p></article>
+      <article><span>Refinement</span><h3>Adaptive Data</h3><p>29,234 augmented English rows.</p></article>
+      <article><span>Training</span><h3>AutoScientist</h3><p>Qwen3.6-35B-A3B · LoRA SFT.</p></article>
+      <article><span>Release</span><h3>EmpathIQ adapter</h3><p>Published model page and evaluation evidence.</p></article>
+    </div>
+    <div class="two-columns">
+      <article class="panel">
+        <div class="panel-heading"><h3>Dataset composition</h3><span>Reported shares</span></div>
+        <p class="big-number">29,234 <small>rows</small></p>
+        <p class="muted">Augmented empathetic guidance pairs, English only.</p>
+        <div class="stack-chart" role="img" aria-label="Medical 32%, other 11%, data analysis and visualization 7%, remaining domains unspecified 50%">
+          <div class="segment medical" style="width:32%"></div><div class="segment other" style="width:11%"></div><div class="segment data" style="width:7%"></div><div class="segment unspecified" style="width:50%"></div>
+        </div>
+        <div class="legend"><div><i class="swatch medical"></i><span>Medical</span><b>32%</b></div><div><i class="swatch other"></i><span>Other</span><b>11%</b></div><div><i class="swatch data"></i><span>Data analysis / visualization</span><b>7%</b></div><div><i class="swatch unspecified"></i><span>Remaining, unspecified</span><b>50%</b></div></div>
+        <div class="lengths"><div><strong>226</strong><span>Mean prompt words</span></div><div><strong>623</strong><span>Mean completion words</span></div></div>
+        <p class="caption">Top three reported domains only. The remaining share is not broken down in the supplied dashboard.</p>
+      </article>
+      <article class="panel config">
+        <div class="panel-heading"><h3>Training configuration</h3><a class="text-link" href="https://github.com/AryanGarg27/EmpathIQ/blob/main/training_config.json" target="_blank" rel="noopener">View JSON</a></div>
+        <dl>
+          <div><dt>Base model</dt><dd>Qwen3.6-35B-A3B</dd></div>
+          <div><dt>Method</dt><dd>SFT · LoRA</dd></div>
+          <div><dt>Epochs</dt><dd>5</dd></div>
+          <div><dt>Rank / alpha</dt><dd>64 / 128</dd></div>
+          <div><dt>Learning rate</dt><dd>0.0001</dd></div>
+          <div><dt>Scheduler</dt><dd>Cosine</dd></div>
+          <div><dt>Warmup / weight decay</dt><dd>0.05 / 0.01</dd></div>
+          <div><dt>LoRA dropout</dt><dd>0</dd></div>
+          <div><dt>Target modules</dt><dd>q_proj, k_proj, v_proj, o_proj</dd></div>
+          <div><dt>Train on inputs</dt><dd>False</dd></div>
+        </dl>
+        <p class="caption">The model card describes a LoRA adapter trained using mixed precision and saved with FP32 adapter tensors. The original base model is required.</p>
+      </article>
+    </div>
+  </section>
+
+  <section class="section results-section" id="results">
+    <div class="section-heading"><div><p class="section-kicker">Preliminary findings</p><h2>The initial comparison identifies our next research challenge.</h2></div><p>Transparent reporting of the initial outcome, not a claim of benchmark superiority.</p></div>
+    <div class="two-columns">
+      <article class="panel result-panel">
+        <div class="panel-heading"><h3>AutoScientist preference win rate</h3></div>
+        <div class="bar-chart" role="img" aria-label="Base model 64 percent, adapted 36 percent on reported comparison.">
+          <div class="scale"><span>100%</span><span>75%</span><span>50%</span><span>25%</span><span>0%</span></div>
+          <div class="bar-area"><div class="gridlines"></div><div class="column-group"><div class="column-wrap"><div class="column base-col" style="height:64%"><strong>64%</strong></div><span class="x-label">Base</span></div><div class="column-wrap"><div class="column adapted-col" style="height:36%"><strong>36%</strong></div><span class="x-label">Adapted</span></div></div></div>
+        </div>
+        <div class="delta-note"><strong>−28 percentage points</strong><span>Difference vs. base</span></div>
+        <p class="caption">Source: supplied AutoScientist dashboard. Comparison count, judge and evaluation split not supplied.</p>
+      </article>
+      <article class="panel interpretation">
+        <h3>What we can conclude</h3>
+        <ul class="check-list"><li>The base checkpoint was preferred more often in the comparison.</li><li>Stable validation loss does not by itself prove improved user-facing quality.</li><li>The outcome motivates controlled tests of data composition and tuning strength.</li></ul>
+        <h3>What we cannot conclude</h3>
+        <ul class="caution-list"><li>Whether the adapted model gained emotional intelligence.</li><li>Whether general reasoning degraded or why preferences changed.</li><li>Statistical significance, clinical safety or state-of-the-art performance.</li></ul>
+      </article>
+    </div>
+    <figure class="evidence">
+      <div class="panel-heading"><h3>Instruction training metrics</h3><a class="text-link" href="assets/training-metrics.webp" target="_blank" rel="noopener">View original image</a></div>
+      <a href="assets/training-metrics.webp" target="_blank" rel="noopener"><img src="assets/training-metrics.webp" alt="Original AutoScientist dashboard showing training and validation loss, cosine learning rate, and gradient norm during instruction tuning." loading="lazy"></a>
+      <figcaption>Original AutoScientist dashboard screenshot provided by the project owner. The validation curve visually settles near 0.77; the exact exported metric was not supplied.</figcaption>
+    </figure>
+    <details class="evidence original-results"><summary>View original preference comparison screenshot</summary><figure><a href="assets/preference-evaluation.webp" target="_blank" rel="noopener"><img src="assets/preference-evaluation.webp" alt="Original AutoScientist win rate chart showing base 64 and adapted 36." loading="lazy"></a><figcaption>Unmodified screenshot of the reported preference comparison.</figcaption></figure></details>
+  </section>
+
+  <section class="section" id="roadmap">
+    <div class="section-heading"><div><p class="section-kicker">Future research</p><h2>Make the next experiment measurable.</h2></div><p>Proposed changes are hypotheses to test, not proof of the current result's cause.</p></div>
+    <div class="roadmap-list">
+      <article><div class="roadmap-heading"><span class="priority high">First priority</span><h3>Disentangle capabilities</h3></div><p>Score empathy, correctness, actionability, calibration and safety separately on held-out prompts. Compare base and adapter under identical inference conditions.</p><div class="deliverable"><b>Output</b><span>Capability-by-capability comparison</span></div></article>
+      <article><div class="roadmap-heading"><span class="priority high">First priority</span><h3>Audit and rebalance data</h3></div><p>Review provenance, duplicate examples, response length and domain representation. Compare curated and alternative domain mixtures while holding other settings fixed.</p><div class="deliverable"><b>Output</b><span>Documented data quality and ablation results</span></div></article>
+      <article><div class="roadmap-heading"><span class="priority">Next experiment</span><h3>Control adaptation strength</h3></div><p>Compare earlier checkpoints, smaller LoRA ranks and learning rates. Select a model on independent validation metrics, not the lowest training loss alone.</p><div class="deliverable"><b>Output</b><span>Checkpoint trade-off analysis</span></div></article>
+      <article><div class="roadmap-heading"><span class="priority">Next experiment</span><h3>Keep empathy grounded</h3></div><p>Add cases involving false premises, disagreement and uncertainty. Evaluate truthful, non-sycophantic communication and professional boundaries.</p><div class="deliverable"><b>Output</b><span>Truthfulness and safety review</span></div></article>
+      <article><div class="roadmap-heading"><span class="priority later">Follow-up</span><h3>Test wider generalization</h3></div><p>Evaluate diverse cultural contexts and non-emotional reasoning independently. Verify data permissions and benchmark overlap before using external evaluation sets.</p><div class="deliverable"><b>Output</b><span>Transparent held-out benchmark results</span></div></article>
+    </div>
+    <div class="evaluation-callout">
+      <div><p class="section-kicker">Proposed evaluation</p><h3>Two checkpoints. One fair comparison.</h3><p>18 initial evaluation prompts and a manual scoring utility are available in the repository. These materials have not yet been executed against the model. A stronger follow-up will include held-out EI and general reasoning benchmarks.</p><a class="btn navy" href="https://github.com/AryanGarg27/EmpathIQ/tree/main/evaluation" target="_blank" rel="noopener">Inspect evaluation framework</a></div>
+      <div class="rubric" aria-label="Planned scoring criteria"><div>Correctness</div><div>Empathy</div><div>Actionability</div><div>Calibration</div><div>Safety</div></div>
+    </div>
+  </section>
+
+  <section class="section" id="references">
+    <div class="section-heading"><div><p class="section-kicker">Literature and sources</p><h2>Research references</h2></div><p>Original papers, a practitioner perspective, and authoritative governance guidance. All links lead to the underlying source.</p></div>
+    <div class="reference-list">
+      <article><span class="ref-type">Perspective · 2025</span><h3><a href="https://www.bethel.edu/blog/ai-requires-emotional-intelligence/" target="_blank" rel="noopener">Why AI requires emotional intelligence—and how leaders can adapt</a></h3><p>Jason Schoonover · Bethel University. Original project reference on the need for human-centered AI use.</p></article>
+      <article><span class="ref-type">ACL · 2024</span><h3><a href="https://aclanthology.org/2024.acl-long.326/" target="_blank" rel="noopener">EmoBench: Evaluating the Emotional Intelligence of Large Language Models</a></h3><p>Sahand Sabour et al. · Emotional understanding and application benchmark.</p></article>
+      <article><span class="ref-type">ACL · 2019</span><h3><a href="https://aclanthology.org/P19-1534/" target="_blank" rel="noopener">Towards Empathetic Open-domain Conversation Models: A New Benchmark and Dataset</a></h3><p>Hannah Rashkin et al. · Emotionally situated conversation examples.</p></article>
+      <article><span class="ref-type">ACL-IJCNLP · 2021</span><h3><a href="https://aclanthology.org/2021.acl-long.269/" target="_blank" rel="noopener">Towards Emotional Support Dialog Systems</a></h3><p>Siyang Liu et al. · Support strategies and annotated conversation quality.</p></article>
+      <article><span class="ref-type">arXiv · 2023</span><h3><a href="https://arxiv.org/abs/2308.08747" target="_blank" rel="noopener">An Empirical Study of Catastrophic Forgetting in Large Language Models During Continual Fine-tuning</a></h3><p>Yun Luo et al. · Capability retention during sequential adaptation.</p></article>
+      <article><span class="ref-type">arXiv · 2023</span><h3><a href="https://arxiv.org/abs/2310.13548" target="_blank" rel="noopener">Towards Understanding Sycophancy in Language Models</a></h3><p>Mrinank Sharma et al. · Preference judgments and truthful responses.</p></article>
+      <article><span class="ref-type">WHO · 2025</span><h3><a href="https://www.who.int/publications/i/item/9789240084759" target="_blank" rel="noopener">Ethics and governance of artificial intelligence for health: Guidance on large multi-modal models</a></h3><p>World Health Organization · Responsible use and governance of health-related AI.</p></article>
+      <article><span class="ref-type">arXiv · 2021</span><h3><a href="https://arxiv.org/abs/2106.09685" target="_blank" rel="noopener">LoRA: Low-Rank Adaptation of Large Language Models</a></h3><p>Edward J. Hu et al. · Foundational parameter-efficient adaptation method.</p></article>
+    </div>
+    <p class="source-note">Reported project metrics come from the owner's Adaption dashboard and SFT configuration. References provide research context, not validation of EmpathIQ's performance.</p>
+  </section>
+
+  <section class="release" id="release">
+    <div class="release-copy"><p class="section-kicker">Research artifacts</p><h2>Explore the project.</h2><p>Follow the release, inspect the methodology, and evaluate the experimental adapter.</p></div>
+    <div class="release-links">
+      <a href="https://github.com/AryanGarg27/EmpathIQ" target="_blank" rel="noopener"><span class="platform-icon">GH</span><span><b>GitHub</b><small>Source, configuration &amp; reproducibility</small></span></a>
+      <a href="https://huggingface.co/Aryangarg27/adaption_empathetic_guidance_pairs" target="_blank" rel="noopener"><span class="platform-icon hf">HF</span><span><b>Hugging Face</b><small>LoRA adapter model page</small></span></a>
+      <a href="https://www.kaggle.com/models/aryangarg27/empathiq" target="_blank" rel="noopener"><span class="platform-icon kaggle">K</span><span><b>Kaggle</b><small>Published model page</small></span></a>
+      <a href="https://github.com/AryanGarg27/EmpathIQ/blob/main/RESEARCH_REPORT.md" target="_blank" rel="noopener"><span class="platform-icon report">EQ</span><span><b>Full research report</b><small>Detailed literature and experimental plan</small></span></a>
+    </div>
+    <div class="ethics"><strong>Research use only.</strong> EmpathIQ is not a medical, legal or financial advisory system or crisis service. Its emotional-intelligence improvement, general capability retention and safety are not independently established. Confirm the export files, applicable license and data permissions before redistribution or deployment.</div>
+  </section>
+</div>
+</main>
+<footer class="footer"><div class="wrap footer-inner"><span><b>EmpathIQ</b> · Research by Aryan Garg</span><span>HackCulture / Adaption · 19 December 2026</span><button id="print" type="button">Print research brief</button></div></footer>
+<script src="app.js" defer></script>
+</body>
+</html>
