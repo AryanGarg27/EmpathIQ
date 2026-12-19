@@ -87,7 +87,7 @@ The model is a research prototype, not a medical, legal, financial, or crisis-su
 ## Release links
 
 - **Hugging Face:** [EmpathIQ LoRA adapter](https://huggingface.co/Aryangarg27/adaption_empathetic_guidance_pairs)
-- **Kaggle:** Pending successful export or confirmed publication.
+- **Kaggle:** [EmpathIQ model page](https://www.kaggle.com/models/aryangarg27/empathiq) (page link verified; downloadable variation files have not been independently inspected).
 
 ## Repository contents
 
