@@ -1,0 +1,27 @@
+{
+  "source": "Adaption AutoScientist screenshots supplied by project owner",
+  "dataset": {
+    "name": "empathetic_guidance_pairs (augmented)",
+    "rows": 29234,
+    "language": "English",
+    "average_prompt_words": 226,
+    "average_completion_words": 623,
+    "reported_domain_shares_percent": {
+      "medical": 32,
+      "other": 11,
+      "data-analysis-visualization": 7
+    }
+  },
+  "preference_win_rate_percent": {
+    "base": 64,
+    "adapted": 36,
+    "adapted_minus_base_percentage_points": -28
+  },
+  "validation_loss_approximate_final": 0.77,
+  "validation_loss_source": "Visual reading of supplied loss curve; not exported exact data.",
+  "comparison_count": null,
+  "judge": null,
+  "evaluation_split": null,
+  "interpretation": "The adapted model lost to the base model on this preliminary dataset preference comparison. No improvement claim is supported.",
+  "independent_evaluation_completed": false
+}

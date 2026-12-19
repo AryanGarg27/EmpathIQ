@@ -1,0 +1,27 @@
+{
+  "original_model_name": "Qwen/Qwen3.6-35B-A3B",
+  "trained_model_name": "adaption_empathetic_guidance_pairs",
+  "training_method": "sft",
+  "training_type": "lora",
+  "data_format": "chat",
+  "hyperparams": {
+    "lora": true,
+    "lora_r": 64,
+    "n_evals": 5,
+    "n_epochs": 5,
+    "batch_size": "max",
+    "lora_alpha": 128,
+    "lora_dropout": 0,
+    "min_lr_ratio": 0.1,
+    "warmup_ratio": 0.05,
+    "weight_decay": 0.01,
+    "learning_rate": 0.0001,
+    "max_grad_norm": 1,
+    "base_model_size": "35B",
+    "train_on_inputs": false,
+    "training_method": "sft",
+    "lr_scheduler_type": "cosine",
+    "scheduler_num_cycles": 0.5,
+    "lora_trainable_modules": "q_proj,k_proj,v_proj,o_proj"
+  }
+}
