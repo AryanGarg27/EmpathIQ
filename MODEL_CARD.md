@@ -44,6 +44,6 @@ Do not rely on this model for medical diagnoses, treatment decisions, profession
 
 ## Release and reproducibility
 
-Confirm the actual exported artifact type and its applicable license in the repository's files before downloading or redistributing. If the release contains only LoRA adapters, the corresponding base model is required. Do not assume the data is redistributable; verify provenance, permissions and privacy first.
+The [public Hugging Face model page](https://huggingface.co/Aryangarg27/adaption_empathetic_guidance_pairs) describes a LoRA adapter for Qwen3.6-35B-A3B, trained in BF16 mixed precision and saved as FP32 adapter tensors. The corresponding base model is required. The page currently labels its license as "other"; review the actual release terms and files before redistribution. Individual model files have not been independently verified. Do not assume the data is redistributable; verify provenance, permissions and privacy first.
 
 This model card is based on the training configuration and dashboard supplied by the project owner, not a completed independent audit.
