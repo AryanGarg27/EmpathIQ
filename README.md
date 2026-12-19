@@ -89,6 +89,10 @@ The model is a research prototype, not a medical, legal, financial, or crisis-su
 - **Hugging Face:** [EmpathIQ LoRA adapter](https://huggingface.co/Aryangarg27/adaption_empathetic_guidance_pairs)
 - **Kaggle:** [EmpathIQ model page](https://www.kaggle.com/models/aryangarg27/empathiq) (page link verified; downloadable variation files have not been independently inspected).
 
+## Supplementary research
+
+Read the [EmpathIQ research report](RESEARCH_REPORT.md) for the literature review, the project's preliminary findings, testable improvement hypotheses, eight linked references and the proposed follow-up evaluation.
+
 ## Repository contents
 
 - `training_config.json`: documented SFT settings
