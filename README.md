@@ -48,7 +48,7 @@ Only the top three domain shares were provided; the remaining 50% is not broken 
 
 ## Reproducibility
 
-The exact supplied training hyperparameters are in [training_config.json](training_config.json). The original model and training software are separate dependencies. The exported weights' format (adapter-only versus merged weights), license and availability must be confirmed from the release itself.
+The exact supplied training hyperparameters are in [training_config.json](training_config.json). The original model and training software are separate dependencies. The [Hugging Face release](https://huggingface.co/Aryangarg27/adaption_empathetic_guidance_pairs) identifies the artifact as a LoRA adapter requiring the Qwen3.6-35B-A3B base model. The published model card reports BF16 mixed-precision training with FP32 saved adapter tensors. The public page is accessible; individual weight files have not been independently checked. The Hub currently labels the license as "other"; verify its terms before redistribution.
 
 | Parameter | Value |
 |---|---|
@@ -86,7 +86,8 @@ The model is a research prototype, not a medical, legal, financial, or crisis-su
 
 ## Release links
 
-Add the verified public Hugging Face and Kaggle links here after the platform exports complete.
+- **Hugging Face:** [EmpathIQ LoRA adapter](https://huggingface.co/Aryangarg27/adaption_empathetic_guidance_pairs)
+- **Kaggle:** Pending successful export or confirmed publication.
 
 ## Repository contents
 
